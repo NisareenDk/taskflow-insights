@@ -1,17 +1,47 @@
-function App() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="rounded-xl bg-white p-8 shadow-sm">
-        <h1 className="text-3xl font-bold text-green-600">
-          Taskflow Insights
-        </h1>
 
-        <p className="mt-2 text-gray-500">
-          Task Management & People Analytics
-        </p>
-      </div>
-    </div>
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ConfigProvider, theme as antdTheme } from "antd";
+
+import { ThemeProvider, useTheme } from "./contexts/ThemeContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+
+import MainLayout from "./components/layout/MainLayout";
+import TaskBoardPage from "./pages/TaskBoardPage";
+
+function AppContent() {
+  const { theme } = useTheme();
+
+  return (
+    <ConfigProvider
+      theme={{
+        algorithm:
+          theme === "dark"
+            ? antdTheme.darkAlgorithm
+            : antdTheme.defaultAlgorithm,
+        token: {
+          colorPrimary: "#635BDB",
+          borderRadius: 10,
+        },
+      }}
+    >
+      <BrowserRouter>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<TaskBoardPage />} />
+            {/* <Route path="/people" element={<PeopleInsightsPage />} /> */}
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ConfigProvider>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </ThemeProvider>
+  );
+}
