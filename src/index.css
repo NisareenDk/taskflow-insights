@@ -1,17 +1,36 @@
+
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #635bdb;
+}
 
 /* Global Font */
 :root {
   font-family: "Noto Sans Thai", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --app-bg: #f8f9fc;
+  --surface: #ffffff;
+  --column-bg: #f0f0f6;
+  --border-color: #e5e7eb;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
 }
 
-/* Apply Font to entire application */
+.dark {
+  --app-bg: #1c1c2e;
+  --surface: #29293d;
+  --column-bg: #232337;
+  --border-color: #3a3a50;
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1b5;
+}
+
+/* Global */
 * {
   box-sizing: border-box;
   font-family: inherit;
@@ -22,12 +41,12 @@ body,
 #root {
   min-height: 100%;
   margin: 0;
-  /* font-family: "Kanit", sans-serif; */
-  font-family: "Noto Sans Thai", sans-serif;
 }
 
 body {
   min-width: 320px;
+  background: var(--app-bg);
+  color: var(--text-primary);
 }
 
 /* Ant Design Font */
@@ -46,4 +65,14 @@ body {
 .ant-form-item-explain,
 .ant-modal-title {
   font-family: "Noto Sans Thai", sans-serif;
+}
+
+/* Hide Scrollbar */
+.custom-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
 }

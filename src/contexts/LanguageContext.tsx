@@ -27,8 +27,9 @@ const translations: Record<Language, Record<string, string>> = {
     language: "Language",
   },
   th: {
-    taskBoard: "บอร์ดงาน",
-    peopleInsights: "ข้อมูลบุคลากร",
+    taskBoard: "Task Board",
+    peopleInsights: "People Insights",
+    // peopleInsights: "ข้อมูลบุคลากร",
     settings: "ตั้งค่า",
     search: "ค้นหางาน...",
     addTask: "เพิ่มงาน",

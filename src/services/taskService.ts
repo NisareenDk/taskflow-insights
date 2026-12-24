@@ -36,14 +36,14 @@ function saveTasks(tasks: Task[]) {
 }
 
 export async function getTasks(): Promise<Task[]> {
-  await delay();
+  await delay(500);
   return initializeDatabase();
 }
 
 export async function createTask(
   input: CreateTaskInput
 ): Promise<Task> {
-  await delay();
+  await delay(500);
 
   const tasks = initializeDatabase();
 
@@ -61,7 +61,7 @@ export async function updateTask(
   id: number,
   input: UpdateTaskInput
 ): Promise<Task> {
-  await delay();
+  await delay(500);
 
   const tasks = initializeDatabase();
   const existingTask = tasks.find((task) => task.id === id);
@@ -84,7 +84,7 @@ export async function updateTask(
 }
 
 export async function deleteTask(id: number): Promise<void> {
-  await delay();
+  await delay(500);
 
   const tasks = initializeDatabase();
 

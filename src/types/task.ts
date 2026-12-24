@@ -18,6 +18,18 @@ export interface Task {
   priority: Priority;
   assignee: number;
   dueDate: string;
+  createdAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+}
+
+export interface WeeklyWorkload {
+  weekStart: string;
+  weekEnd: string;
+  dateRange: string;
+  label: string;
+  count: number;
+  taskIds: number[];
 }
 
 export type CreateTaskInput = Omit<Task, "id">;

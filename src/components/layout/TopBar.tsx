@@ -14,11 +14,7 @@ export default function TopBar() {
         justify-between border-b border-gray-100
         dark:border-gray-800 bg-white dark:bg-[#1C1C2E]"
     >
-      <h2 className="font-semibold text-gray-800 dark:text-white">
-        Taskflow
-      </h2>
-
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 ml-auto">
         {/* Language Switch */}
         <button
           type="button"

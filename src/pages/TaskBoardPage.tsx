@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Spin, message } from "antd";
+import { message } from "antd";
 
 import TaskBoard from "../components/task/TaskBoard.tsx";
 import type { Task } from "../types/task";
@@ -57,17 +57,18 @@ export default function TaskBoardPage() {
     );
   };
 
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-64">
-        <Spin size="large" />
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="flex justify-center items-center min-h-64">
+  //       <Spin size="large" />
+  //     </div>
+  //   );
+  // }
 
   return (
     <TaskBoard
       tasks={tasks}
+      loading={loading}
       onCreate={handleCreate}
       onUpdate={handleUpdate}
       onDelete={handleDelete}

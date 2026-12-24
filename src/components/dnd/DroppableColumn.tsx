@@ -20,7 +20,7 @@ export function DroppableColumn({ id, children }: DroppableColumnProps) {
     <div
       ref={setNodeRef}
       className={`
-        min-h-64 rounded-xl p-2
+        rounded-xl p-2
         transition-all duration-200
         ${
           isOver
