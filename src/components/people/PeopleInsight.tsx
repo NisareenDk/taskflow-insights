@@ -1,7 +1,5 @@
 import { useState, useMemo } from "react";
-import { Grid, Input } from "antd";
-
-const { useBreakpoint } = Grid;
+import { Input } from "antd";
 
 import {
   Search,
@@ -14,12 +12,7 @@ import {
 } from "lucide-react";
 
 import Profile from "../people/Profile.tsx";
-
 import type { Task } from "../../types/task";
-
-import { useTheme } from "../../contexts/ThemeContext.tsx";
-import { useLanguage } from "../../contexts/LanguageContext.tsx";
-
 import { initialEmployees } from "../../data/mockEmployees";
 
 interface TaskBoardProps {
@@ -33,11 +26,8 @@ interface TaskBoardProps {
 export default function PeopleInsight({
   tasks,
 }: TaskBoardProps) {
-  const screens = useBreakpoint();
-  const isMobile = !screens.md;
 
   const [search, setSearch] = useState("");
-
   const [expandedEmployees, setExpandedEmployees] = useState<
     Record<string, boolean>
   >({});
@@ -48,8 +38,6 @@ export default function PeopleInsight({
       [id]: !prev[id],
     }));
   };
-
-  console.log("initialEmployees", initialEmployees);
 
   // คำนวณ Cycle Time เป็นจำนวนวัน
   const getCycleTime = (task: Task): number | null => {
@@ -78,8 +66,6 @@ export default function PeopleInsight({
       .map(getCycleTime)
       .filter((value): value is number => value !== null);
 
-    console.log("cycleTimes", cycleTimes);
-
     if (cycleTimes.length === 0) {
       return null;
     }
@@ -88,8 +74,6 @@ export default function PeopleInsight({
       cycleTimes.reduce((total, value) => total + value, 0) / cycleTimes.length
     );
   }, [tasks]);
-
-  console.log("team avg", teamAverageCycleTime);
 
   // คำนวณสถิติรวมของทีม
   const teamStats = useMemo(() => {
@@ -129,7 +113,7 @@ export default function PeopleInsight({
   };
 
   // Avatar ตัวอักษรย่อ
-  const getInitials = (employee: Employee) => {
+  const getInitials = (employee: any) => {
     return `${employee.name.charAt(0)}${employee.last_name.charAt(0)}`;
   };
 

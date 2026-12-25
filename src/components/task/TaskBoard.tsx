@@ -730,7 +730,7 @@ export default function TaskBoard({
               w-full
               ${
                 isDesktop
-                  ? "min-[992px]:w-3/12 min-[992px]:shrink-0 min-[992px]:sticky min-[992px]:top-5 min-[992px]:self-start"
+                  ? "min-[992px]:w-4/12 min-[992px]:shrink-0 min-[992px]:sticky min-[992px]:top-5 min-[992px]:self-start"
                   : "min-h-[calc(100vh-140px)]"
               }
               bg-white dark:bg-[#1C1C2E]

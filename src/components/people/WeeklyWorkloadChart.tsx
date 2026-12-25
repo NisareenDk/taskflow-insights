@@ -15,8 +15,8 @@ import {
 } from "recharts";
 
 import { getWeeklyWorkload } from "../../utils/workload";
-
 import { formatThaiDate } from "../../utils/formatDate";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface WeeklyWorkloadChartProps {
   data: Task[];
@@ -27,6 +27,9 @@ export default function WeeklyWorkloadChart({
   data,
   currentWeekStart,
 }: WeeklyWorkloadChartProps) {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const today = new Date();
 
   const [selectedMonth, setSelectedMonth] = useState(today.getMonth() + 1);
@@ -36,8 +39,6 @@ export default function WeeklyWorkloadChart({
     () => getWeeklyWorkload(data, selectedYear, selectedMonth),
     [data, selectedMonth, selectedYear],
   );
-
-  console.log('99 weeklyData', weeklyData);
 
   return (
     <div className="space-y-4">
@@ -108,12 +109,13 @@ export default function WeeklyWorkloadChart({
 
             {/* Tooltip เมื่อ Hover ที่แท่งกราฟ */}
             <Tooltip
-              cursor={{ fill: "#efeefb", radius: 8 }}
+              cursor={{ 
+                fill: isDark ? "#29293D" : "#efeefb",
+              }}
               content={({ active, payload, label }) => {
                 if (!active || !payload?.length) return null;
 
                 const week = payload[0]?.payload;
-                console.log("week", week);
                 const value = payload[0]?.value;
 
                 return (

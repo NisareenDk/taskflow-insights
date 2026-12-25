@@ -8,9 +8,7 @@ import {
   CalendarDays
 } from "lucide-react";
 
-import { useLanguage } from "../../contexts/LanguageContext";
 import { initialEmployees } from "../../data/mockEmployees";
-
 import WeeklyWorkloadChart from "./WeeklyWorkloadChart";
 import WorkActivityHeatmap from "./WorkActivityHeatmap";
 import { formatThaiDateFull } from "../../utils/formatDate";
@@ -31,10 +29,6 @@ export default function Profile({
   tasks,
   teamAverageCycleTime,
 }: ProfileProps) {
-  console.log("pf team", teamAverageCycleTime);
-  console.log("employee", employee);
-  console.log("all tasks", tasks);
-  const { t } = useLanguage();
 
   const fullName = `${employee.name ?? ""} ${employee.last_name ?? ""}`.trim();
 
@@ -58,10 +52,6 @@ export default function Profile({
   }, [memberTasks]);
 
   const recentTask = recentTasks[0];
-
-  console.log("member tasks", memberTasks);
-  console.log("recentTasks", recentTasks);
-  console.log("recentTask 8888", recentTask);
 
   const isCompleted = (task: Task) => task.status?.toLowerCase() === "done";
 
@@ -87,8 +77,6 @@ export default function Profile({
   const completedTasks = memberTasks.filter(isCompleted);
   const inProgressTasks = memberTasks.filter(isInProgress);
   const overdueTasks = memberTasks.filter(isOverdue);
-
-  console.log("overdueTasks", overdueTasks);
 
   // คำนวณ Cycle Time ของแต่ละ Task (หน่วย: วัน)
   const getCycleTime = (task: Task): number | null => {
@@ -334,16 +322,20 @@ export default function Profile({
         )}
       </div>
 
-      {/* Weekly Workload Chart */}
       <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
-        <WeeklyWorkloadChart
-          data={memberTasks}
-          currentWeekStart="2026-12-21"
-        />
+        <div className="flex flex-wrap gap-5">
+          {/* Weekly Workload */}
+          <div className="flex-1 min-w-[300px] md:bg-[#f8f9fc] dark:md:bg-[#1C1C2E] md:p-4 md:rounded-xl">
+            <WeeklyWorkloadChart
+              data={memberTasks}
+              currentWeekStart="2026-12-21"
+            />
+          </div>
 
-        {/* Work Activity Heatmap */}
-        <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
-          <WorkActivityHeatmap data={memberTasks} />
+          {/* Work Activity Heatmap */}
+          <div className="flex-1 min-w-[300px] border-t border-gray-200 dark:border-gray-700 md:border-t-0 md:pt-0 md:bg-[#f8f9fc] dark:md:bg-[#1C1C2E] md:p-4 md:rounded-xl">
+            <WorkActivityHeatmap data={memberTasks} />
+          </div>
         </div>
       </div>
     </aside>
