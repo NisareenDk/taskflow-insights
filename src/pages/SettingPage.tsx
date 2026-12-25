@@ -105,10 +105,10 @@ export default function SettingPage() {
       </section>
 
       {/* Language */}
-      <section className="bg-white dark:bg-[#1C1C2E]
-        rounded-2xl p-5 md:p-6 space-y-5">
+      {/* <section className="bg-white dark:bg-[#1C1C2E]
+        rounded-2xl p-5 md:p-6 space-y-5"> */}
 
-        <div className="flex items-center gap-3">
+        {/* <div className="flex items-center gap-3">
           <Languages size={20} className="text-[#635BDB]" />
 
           <div>
@@ -120,12 +120,12 @@ export default function SettingPage() {
               เลือกภาษาที่ต้องการใช้งาน
             </p>
           </div>
-        </div>
+        </div> */}
 
-        <div className="space-y-2">
+        {/* <div className="space-y-2"> */}
 
           {/* Thai */}
-          <button
+          {/* <button
             type="button"
             onClick={() => setLanguage("th")}
             className={`w-full flex items-center justify-between
@@ -145,10 +145,10 @@ export default function SettingPage() {
                 ✓
               </span>
             )}
-          </button>
+          </button> */}
 
           {/* English */}
-          <button
+          {/* <button
             type="button"
             onClick={() => setLanguage("en")}
             className={`w-full flex items-center justify-between
@@ -168,10 +168,10 @@ export default function SettingPage() {
                 ✓
               </span>
             )}
-          </button>
+          </button> */}
 
-        </div>
-      </section>
+        {/* </div> */}
+      {/* </section> */}
 
     </div>
   );
