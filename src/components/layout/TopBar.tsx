@@ -16,7 +16,7 @@ export default function TopBar() {
     >
       <div className="flex items-center gap-3 ml-auto">
         {/* Language Switch */}
-        <button
+        {/* <button
           type="button"
           onClick={() =>
             setLanguage(language === "en" ? "th" : "en")
@@ -32,7 +32,7 @@ export default function TopBar() {
           <span className="font-medium">
             {language.toUpperCase()}
           </span>
-        </button>
+        </button> */}
 
         {/* Dark / Light Mode */}
         <button

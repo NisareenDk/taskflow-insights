@@ -147,7 +147,7 @@ export default function PeopleInsight({
       </div>
 
       {/* Team Overview */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div className="bg-white dark:bg-[#29293D] rounded-2xl p-4 border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="p-2 rounded-xl bg-[#635BDB]/10">
@@ -199,11 +199,9 @@ export default function PeopleInsight({
       </div>
 
       <div className="flex flex-col lg:flex-row items-start gap-4">
-        <div
-          className="w-full"
-        >
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div>
+        <div className="w-full">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="min-w-0">
               <h3 className="font-semibold text-gray-800 dark:text-white">
                 Team Members
               </h3>
@@ -212,24 +210,16 @@ export default function PeopleInsight({
               </p>
             </div>
 
-            <span className="text-xs text-gray-400 whitespace-nowrap">
-              {filteredEmployees.length} คน
-            </span>
-          </div>
-
-          <div className="relative mb-4">
-            <Search
-              size={17}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-
-            <Input
-              placeholder="ค้นหาพนักงาน..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              allowClear
-              className="pl-9 h-11 rounded-xl"
-            />
+            <div className="flex items-center gap-3">
+              <Input
+                placeholder="ค้นหาพนักงาน..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                allowClear
+                prefix={<Search size={16} className="text-gray-400" />}
+                className="h-10 rounded-xl"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-1 xl:grid-cols-1 gap-3">
@@ -300,15 +290,33 @@ export default function PeopleInsight({
                       <div className="border-t border-gray-100 dark:border-gray-700 my-4" />
                       <div className="grid grid-cols-3 gap-3">
                         {[
-                          { label: "Total Tasks", value: stats.total },
-                          { label: "In Progress", value: stats.progress },
-                          { label: "Completed", value: stats.done },
+                          {
+                            label: "งานทั้งหมด",
+                            value: stats.total,
+                            color: "text-[#635BDB]",
+                            bg: "bg-[#635BDB]/10",
+                          },
+                          {
+                            label: "กำลังดำเนินการ",
+                            value: stats.progress,
+                            color: "text-blue-500",
+                            bg: "bg-blue-500/10",
+                          },
+                          {
+                            label: "สำเร็จ",
+                            value: stats.done,
+                            color: "text-[#58BB7A]",
+                            bg: "bg-[#58BB7A]/10",
+                          },
                         ].map((item) => (
-                          <div key={item.label}>
-                            <p className="text-xl font-bold text-gray-800 dark:text-white">
+                          <div
+                            key={item.label}
+                            className={`${item.bg} rounded-xl p-3`}
+                          >
+                            <p className={`text-xl font-bold ${item.color}`}>
                               {item.value}
                             </p>
-                            <p className="text-xs text-gray-400">
+                            <p className="text-xs text-gray-500 dark:text-gray-400">
                               {item.label}
                             </p>
                           </div>

@@ -37,6 +37,8 @@ export default function WeeklyWorkloadChart({
     [data, selectedMonth, selectedYear],
   );
 
+  console.log('99 weeklyData', weeklyData);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -45,7 +47,7 @@ export default function WeeklyWorkloadChart({
             Workload
           </h3>
 
-          <p className="text-xs text-gray-400">จำนวนงานที่เริ่มทำต่อสัปดาห์</p>
+          <p className="text-xs text-gray-400">จำนวนงานที่ดำเนินการรายสัปดาห์</p>
         </div>
         <div className="flex gap-2 justify-end">
           <Select

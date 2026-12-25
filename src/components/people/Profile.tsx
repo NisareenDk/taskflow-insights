@@ -5,6 +5,7 @@ import {
   AlertCircle,
   TrendingDown,
   TrendingUp,
+  CalendarDays
 } from "lucide-react";
 
 import { useLanguage } from "../../contexts/LanguageContext";
@@ -12,6 +13,7 @@ import { initialEmployees } from "../../data/mockEmployees";
 
 import WeeklyWorkloadChart from "./WeeklyWorkloadChart";
 import WorkActivityHeatmap from "./WorkActivityHeatmap";
+import { formatThaiDateFull } from "../../utils/formatDate";
 
 import type { Task } from "../../types/task";
 
@@ -45,7 +47,21 @@ export default function Profile({
     });
   }, [tasks, employeeId]);
 
+  const recentTasks = useMemo(() => {
+    return [...memberTasks]
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() -
+          new Date(a.createdAt).getTime()
+      )
+      .slice(0, 5);
+  }, [memberTasks]);
+
+  const recentTask = recentTasks[0];
+
   console.log("member tasks", memberTasks);
+  console.log("recentTasks", recentTasks);
+  console.log("recentTask 8888", recentTask);
 
   const isCompleted = (task: Task) => task.status?.toLowerCase() === "done";
 
@@ -277,6 +293,47 @@ export default function Profile({
         </div>
       </div>
 
+      <div className="space-y-3 border-t border-gray-200 dark:border-gray-700 pt-5">
+        <h3 className="font-semibold text-gray-800 dark:text-white">
+          งานล่าสุด
+        </h3>
+
+        {recentTask && (
+          <div className="rounded-xl border border-gray-200 dark:border-gray-700
+            bg-white dark:bg-[#252537] p-4 space-y-3"
+          >
+            <div className="space-y-1">
+              <h4 className="font-semibold text-gray-800 dark:text-white">
+                {recentTask.title}
+              </h4>
+
+              <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                {recentTask.description || "ไม่มีรายละเอียด"}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <span className="px-2.5 py-1 rounded-lg text-xs font-medium
+                bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400"
+              >
+                {recentTask.status}
+              </span>
+
+              <span className="px-2.5 py-1 rounded-lg text-xs font-medium
+                bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-400"
+              >
+                {recentTask.priority} Priority
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+              <CalendarDays size={14} />
+              <span>กำหนดส่ง : {formatThaiDateFull(recentTask.dueDate)}</span>
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Weekly Workload Chart */}
       <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
         <WeeklyWorkloadChart
@@ -288,10 +345,6 @@ export default function Profile({
         <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
           <WorkActivityHeatmap data={memberTasks} />
         </div>
-      </div>
-
-      <div className="border-t border-gray-200 dark:border-gray-700 pt-5">
-        งานล่าสุด................
       </div>
     </aside>
   );

@@ -539,7 +539,7 @@ export default function TaskBoard({
                                           bg-white dark:bg-[#29293D]
                                           rounded-xl p-4 shadow-sm
                                           border border-gray-100 dark:border-gray-700
-                                          hover:shadow-md transition
+                                          hover:shadow-lg transition
                                         "
                                       >
                                         <div className="flex justify-between items-start gap-2">
