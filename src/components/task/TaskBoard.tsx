@@ -8,7 +8,6 @@ import {
   Popconfirm,
   message,
   Grid,
-  notification
 } from "antd";
 
 import {
@@ -37,6 +36,8 @@ import TaskCardSkeleton from "./TaskCardSkeleton";
 
 import { DraggableTask } from "../../components/dnd/DraggableTask";
 import { DroppableColumn } from "../../components/dnd/DroppableColumn";
+
+import { showToast } from "../../utils/showToast";
 
 import {
   DndContext,
@@ -223,10 +224,18 @@ export default function TaskBoard({
 
       if (editingTask) {
         await onUpdate(editingTask.id, taskData);
-        message.success("แก้ไขงานสำเร็จ !");
+        // message.success("แก้ไขงานสำเร็จ !");
+        showToast({
+          type: "success",
+          description: "แก้ไขงานสำเร็จ !",
+        });
       } else {
         await onCreate(taskData);
-        message.success("เพิ่มงานสำเร็จ !");
+        // message.success("เพิ่มงานสำเร็จ !");
+        showToast({
+          type: "success",
+          description: "เพิ่มงานสำเร็จ !",
+        });
       }
 
       closeModal();
@@ -234,6 +243,14 @@ export default function TaskBoard({
       if (error instanceof Error) {
         message.error(error.message);
       }
+
+      showToast({
+        type: "error",
+        description:
+          error instanceof Error
+            ? error.message
+            : "เกิดข้อผิดพลาด กรุณาลองอีกครั้ง",
+      });
     } finally {
       setSaving(false);
     }
@@ -242,9 +259,18 @@ export default function TaskBoard({
   const handleDelete = async (id: number) => {
     try {
       await onDelete(id);
-      message.success("ลบรายการสำเร็จ !");
+      // message.success("ลบรายการสำเร็จ !");
+      showToast({
+        type: "success",
+        description: "ลบรายการสำเร็จ !",
+      });
+      
     } catch {
-      message.error("เกิดข้อผิดพลาดในการลบรายการ !");
+      // message.error("เกิดข้อผิดพลาดในการลบรายการ !");
+      showToast({
+        type: "error",
+        description: "ไม่สามารถลบรายการได้ กรุณาลองอีกครั้ง",
+      });
     }
   };
 
@@ -321,9 +347,17 @@ export default function TaskBoard({
       }
 
       await onUpdate(task.id, updateData);
-      message.success("ย้ายงานสำเร็จ !");
+      // message.success("ย้ายงานสำเร็จ !");
+      showToast({
+        type: "success",
+        description: `ย้าย "${task.title}" สำเร็จแล้ว`,
+      });
     } catch {
-      message.error("เกิดข้อผิดพลาดในการย้ายงาน !");
+      // message.error("เกิดข้อผิดพลาดในการย้ายงาน !");
+      showToast({
+        type: "error",
+        description: "ไม่สามารถย้ายงานได้ กรุณาลองอีกครั้ง",
+      });
     }
   };
 

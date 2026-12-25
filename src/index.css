@@ -63,7 +63,11 @@ body {
 .ant-form-item-label,
 .ant-form-item-label > label,
 .ant-form-item-explain,
-.ant-modal-title {
+.ant-modal-title,
+.ant-notification,
+.ant-notification-notice,
+.ant-notification-notice-message,
+.ant-notification-notice-description {
   font-family: "Noto Sans Thai", sans-serif;
 }
 
